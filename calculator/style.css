@@ -1,0 +1,149 @@
+:root {
+  --bg: #0f1724;
+  --card: #1e293b;
+  --accent: #7c3aed;
+  --muted: #9ca3af;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #0f1724, #1e1b4b);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.wrapper {
+  position: relative;
+}
+
+.calculator {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  width: 320px;
+  animation: floatIn 0.6s ease;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.controls button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.controls button:hover {
+  transform: scale(1.2);
+}
+
+.display {
+  text-align: right;
+  margin-bottom: 15px;
+}
+#expression {
+  color: var(--muted);
+  min-height: 20px;
+}
+#result {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.pad button {
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #334155;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.3s;
+}
+.pad button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+.pad .op {
+  background: #475569;
+}
+.pad .equal {
+  grid-column: span 2;
+  background: var(--accent);
+}
+.pad .wide {
+  grid-column: span 2;
+}
+
+/* History Panel */
+.history-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease;
+}
+.history-panel h2 {
+  margin: 0;
+}
+#history {
+  max-height: 200px;
+  overflow-y: auto;
+  background: #0f1724;
+  padding: 10px;
+  border-radius: 10px;
+}
+#history div {
+  padding: 6px;
+  border-bottom: 1px solid #334155;
+  cursor: pointer;
+}
+#history div:hover {
+  background: var(--accent);
+}
+#clear-history, #close-history {
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#clear-history { background: crimson; color: white; }
+#close-history { background: gray; color: white; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
